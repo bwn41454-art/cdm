@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ฝูงสัตว์แชร์การบ้าน</title>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@600;700&family=Noto+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eaf6f1;--card:#fff;--ink:#14363a;--mut:#5f8084;--pri:#17a38a;--pri-d:#0e7d69;--acc:#ff7a59;--coin:#ffc83d;--coin-d:#d9981a;--line:#cfe6dd;--bad:#d6394f;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0f2427;--card:#17343a;--ink:#e6f6f1;--mut:#97bcbc;--line:#285056;--pri:#2cc4a8;--pri-d:#5fe0c8;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 "Noto Sans Thai",system-ui,sans-serif;min-height:100vh;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{font-family:Mali,"Noto Sans Thai",sans-serif;margin:0;line-height:1.3}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:2px solid var(--line);padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px}
+.hrow{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.logo{font:700 20px Mali,sans-serif;flex:1;white-space:nowrap}
+.bal{display:flex;align-items:center;gap:6px;background:var(--bg);border:2px solid var(--coin);border-radius:99px;padding:3px 12px 3px 4px;font-weight:600}
+.coin{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe38a,var(--coin) 55%,var(--coin-d));border:3px dashed #fff8;box-shadow:0 0 0 2px var(--coin-d);font-size:16px;line-height:1;flex:none}
+.coin.lg{width:76px;height:76px;font-size:38px;border-width:5px}
+.btn{border:0;border-radius:14px;padding:10px 18px;font-weight:600;background:var(--pri);color:#fff;box-shadow:0 3px 0 var(--pri-d)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--pri-d)}
+.btn.acc{background:var(--acc);box-shadow:0 3px 0 #c9502f}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:none;border:2px solid var(--line)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px}
+.grid{display:grid;gap:14px}
+@media(min-width:700px){.grid.two{grid-template-columns:1fr 1fr}}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:2px solid var(--line);display:flex;justify-content:center;gap:4px;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;max-width:160px;background:none;border:0;border-radius:14px;padding:6px 4px;color:var(--mut);font-size:13px;font-weight:500}
+nav button span{display:block;font-size:22px;line-height:1.2}
+nav button.on{background:var(--bg);color:var(--pri-d);font-weight:600}
+@media(min-width:900px){body{padding-bottom:0}nav{position:sticky;top:58px;bottom:auto;border-top:0;border-bottom:2px solid var(--line);padding:6px}nav button{display:flex;gap:8px;align-items:center;justify-content:center;font-size:15px;max-width:200px}nav button span{display:inline;font-size:18px}}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input,select,textarea{width:100%;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px}
+textarea{min-height:130px;resize:vertical}
+.tabs{display:flex;gap:6px;margin-bottom:8px}
+.tabs button{flex:1;padding:8px;border-radius:12px;border:2px solid var(--line);background:none;font-weight:600}
+.tabs button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{font-size:26px;width:52px;height:52px;border-radius:50%;border:3px solid var(--line);background:var(--bg)}
+.pick button.on{border-color:var(--acc);background:#ffe9e2}
+.auth{max-width:440px;margin:0 auto;padding:28px 16px}
+.auth h1{font-size:28px;text-align:center}
+.sub{color:var(--mut)}
+.meta{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:14px}
+.post h3{font-size:18px}
+.lock{position:relative;margin-top:10px;border-radius:14px;background:repeating-linear-gradient(135deg,var(--bg) 0 12px,var(--line) 12px 24px);padding:26px 12px;text-align:center}
+.body{white-space:pre-wrap;word-break:break-word;margin-top:10px;background:var(--bg);border-radius:14px;padding:12px}
+.post img{max-width:100%;border-radius:14px;margin-top:10px;display:block}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.price{display:inline-flex;align-items:center;gap:4px;font-weight:600}
+.price .coin{width:24px;height:24px;font-size:13px}
+.rank{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--card);border:2px solid var(--line)}
+.rank.me{border-color:var(--acc)}
+.rank.r1{background:linear-gradient(90deg,#fff1c2,var(--card));border-color:var(--coin)}
+@media(prefers-color-scheme:dark){.rank.r1{background:linear-gradient(90deg,#4a4020,var(--card))}}
+.no{font:700 20px Mali,sans-serif;width:42px;text-align:center}
+.av{font-size:30px}
+.rank b{flex:1;overflow:hidden;text-overflow:ellipsis}
+.days{display:flex;gap:6px;justify-content:center;margin:14px 0}
+.days i{width:34px;height:34px;border-radius:50%;border:3px dashed var(--line);display:grid;place-items:center;font-style:normal;font-size:13px;color:var(--mut)}
+.days i.d{background:var(--coin);border:3px solid var(--coin-d);color:#6b4600;font-weight:600}
+.center{text-align:center}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;text-align:center}
+.stat div{background:var(--bg);border-radius:14px;padding:10px 4px}
+.stat b{display:block;font:700 22px Mali,sans-serif}
+.empty{text-align:center;padding:32px 12px;color:var(--mut)}
+.empty .e{font-size:48px}
+.err{color:var(--bad);min-height:24px;margin-top:8px;font-weight:500}
+#toast{position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top,0px));transform:translate(-50%,-20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:90vw;text-align:center;font-weight:500}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px;scrollbar-width:thin}
+.chip{flex:none;border:2px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-weight:500;white-space:nowrap}
+.chip.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.tag{display:inline-block;background:var(--bg);border-radius:12px;padding:2px 10px;font-size:13px;color:var(--pri-d);font-weight:500;margin-top:6px}
+.addt{background:var(--bg);border:2px dashed var(--line);border-radius:14px;padding:10px 12px;margin-top:8px}
+.addt summary{cursor:pointer;font-weight:500}
+.f2{display:grid;gap:8px;grid-template-columns:1fr 1fr;margin-top:8px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" role="status"></div>
+<script>
+const K='hwshare_v1',AN=['🐱','🐶','🐰','🐼','🦊','🐸','🐥','🐧'];
+/* รายชื่อครูตามกลุ่มสาระ: เพิ่มได้ตรงนี้ รูปแบบ {n:'ชื่อ-นามสกุล',s:'วิชา'} หรือให้นักเรียนกดเพิ่มในหน้าแชร์งาน */
+const PRESET={thai:[],math:[],scitech:[],social:[],health:[],arts:[],occ:[],foreign:[]};
+const GROUPS=[['thai','🔤','ภาษาไทย'],['math','➗','คณิตศาสตร์'],['scitech','🔬','วิทยาศาสตร์และเทคโนโลยี'],['social','🌏','สังคมศึกษา ศาสนา และวัฒนธรรม'],['health','⚽','สุขศึกษาและพลศึกษา'],['arts','🎨','ศิลปะ'],['occ','🛠️','การงานอาชีพ'],['foreign','🗣️','ภาษาต่างประเทศ']];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let db=load(),me=localStorage.getItem(K+'_me'),tab='feed',mode='login',pick=AN[0],img='',err='',fg='all',ft='all';
+function seed(){
+  const u=(a,r)=>({animal:a,pass:null,coins:5,received:r,last:'',streak:0});
+  const d={teachers:{thai:[{n:'ครูตัวอย่าง (ทดลอง)',s:'ภาษาไทย'}],math:[{n:'ครูตัวอย่าง (ทดลอง)',s:'คณิตศาสตร์'}]},users:{'มะลิ':u('🐰',24),'ต้นกล้า':u('🐶',15),'ปลาทอง':u('🐱',8)},unlocked:{},posts:[
+    {id:1,title:'แบบฝึกหัดบทที่ 1 ข้อ 1-10',body:'ตัวอย่างเฉลย:\n1) ก  2) ข  3) ค  4) ก  5) ง\n(โพสต์ตัวอย่างสำหรับทดลองใช้งาน)',img:'',group:'thai',teacher:'ครูตัวอย่าง (ทดลอง)',subject:'ภาษาไทย',price:3,author:'มะลิ',t:Date.now()-864e5},
+    {id:2,title:'การบ้านเรียงความ "วันหยุดของฉัน"',body:'วันหยุดที่ผ่านมาฉันไปเที่ยวทะเลกับครอบครัว...\n(โพสต์ตัวอย่างสำหรับทดลองใช้งาน)',img:'',group:'thai',teacher:'ครูตัวอย่าง (ทดลอง)',subject:'ภาษาไทย',price:2,author:'ต้นกล้า',t:Date.now()-432e5},
+    {id:3,title:'สรุปสูตรคณิตศาสตร์ก่อนสอบ',body:'พื้นที่สามเหลี่ยม = ½ × ฐาน × สูง\n(โพสต์ตัวอย่างสำหรับทดลองใช้งาน)',img:'',group:'math',teacher:'ครูตัวอย่าง (ทดลอง)',subject:'คณิตศาสตร์',price:1,author:'ปลาทอง',t:Date.now()-72e5}]};
+  localStorage.setItem(K,JSON.stringify(d));return d}
+function load(){try{const d=JSON.parse(localStorage.getItem(K));if(d&&d.users){d.teachers=d.teachers||{};return d}}catch(e){}return seed()}
+function save(){try{localStorage.setItem(K,JSON.stringify(db));return true}catch(e){toast('พื้นที่เก็บข้อมูลเต็ม ลองใช้รูปที่เล็กลง');return false}}
+async function hash(p){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('hw'+p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return btoa(unescape(encodeURIComponent('hw'+p)))}}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)}
+const day=o=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4+(o||0)*864e5).toISOString().slice(0,10);
+const coin=a=>`<span class="coin">${a}</span>`;
+const when=t=>new Date(t).toLocaleDateString('th-TH',{day:'numeric',month:'short'});
+
+async function auth(){
+  const n=$('#un').value.trim(),p=$('#pw').value;err='';
+  if(n.length<2||n.length>16)err='ชื่อผู้ใช้ต้องยาว 2-16 ตัวอักษร';
+  else if(p.length<4)err='รหัสผ่านต้องมีอย่างน้อย 4 ตัวอักษร';
+  else{const h=await hash(p);
+    if(mode==='reg'){if(db.users[n])err='ชื่อนี้มีคนใช้แล้ว ลองชื่ออื่น';
+      else{db.users[n]={animal:pick,pass:h,coins:5,received:0,last:'',streak:0};save();login(n);return}}
+    else{const u=db.users[n];if(!u||u.pass!==h)err='ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง';else{login(n);return}}}
+  render();$('#un').value=n}
+function login(n){me=n;localStorage.setItem(K+'_me',n);tab='feed';err='';render();if(db.users[n].coins===5&&!db.users[n].last)toast('ยินดีต้อนรับ! รับเหรียญเริ่มต้น 5 เหรียญ')}
+function logout(){me=null;localStorage.removeItem(K+'_me');render()}
+function checkin(){const u=db.users[me];if(u.last===day())return;
+  u.streak=u.last===day(-1)?u.streak+1:1;const g=3+Math.min(u.streak-1,4);u.coins+=g;u.last=day();save();
+  toast(`เช็คอินแล้ว! ได้รับ ${g} เหรียญ`);render()}
+function unlock(id){const p=db.posts.find(x=>x.id===id),u=db.users[me],a=db.users[p.author];
+  if(u.coins<p.price){toast('เหรียญไม่พอ ไปเช็คอินรับเหรียญฟรีก่อนนะ');return}
+  u.coins-=p.price;a.coins+=p.price;a.received+=p.price;(db.unlocked[me]=db.unlocked[me]||[]).push(id);save();
+  toast(`ส่ง ${p.price} เหรียญให้ ${p.author} แล้ว`);render()}
+function copyText(id){const p=db.posts.find(x=>x.id===id);const t=p.title+'\n\n'+p.body;
+  const ok=()=>toast('คัดลอกข้อความแล้ว');
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,()=>toast('คัดลอกไม่สำเร็จ'));
+  else{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();ok()}}
+function pickImg(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{const i=new Image();i.onload=()=>{const s=Math.min(1,900/Math.max(i.width,i.height)),c=document.createElement('canvas');
+    c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);img=c.toDataURL('image/jpeg',.6);
+    $('#pv').innerHTML=`<img src="${img}" alt="ตัวอย่างรูป" style="max-width:100%;border-radius:12px;margin-top:8px">`};i.src=r.result};r.readAsDataURL(f)}
+function share(){const t=$('#pt').value.trim(),b=$('#pb').value.trim(),pr=+$('#pp').value,g=$('#pg').value,tn=$('#ptc').value;
+  if(!g){toast('เลือกกลุ่มสาระก่อนนะ');return}
+  if(!tn){toast('เลือกครูผู้สอน หรือเพิ่มชื่อครูก่อนนะ');return}
+  if(!t){toast('ใส่ชื่องานก่อนนะ');return}
+  if(!b&&!img){toast('ใส่เนื้อหางานหรือแนบรูปอย่างน้อยหนึ่งอย่าง');return}
+  const to=tl(g).find(x=>x.n===tn);
+  db.posts.unshift({id:Date.now(),title:t,body:b,img,group:g,teacher:tn,subject:to?to.s:'',price:pr,author:me,t:Date.now()});
+  if(!save()){db.posts.shift();return}img='';fg=g;ft='all';tab='feed';toast('แชร์งานแล้ว รอเพื่อนส่งเหรียญมาได้เลย');render()}
+const tl=g=>[...(PRESET[g]||[]),...(db.teachers[g]||[])];
+const gname=g=>{const x=GROUPS.find(y=>y[0]===g);return x?x[1]+' '+x[2]:''};
+const tlabel=t=>esc(t.n)+(t.s?' · '+esc(t.s):'');
+function fillT(sel){const g=$('#pg').value,l=tl(g);
+  $('#ptc').innerHTML=!g?'<option value="">เลือกกลุ่มสาระก่อน</option>':'<option value="">'+(l.length?'เลือกครูผู้สอน':'ยังไม่มีรายชื่อครู เพิ่มด้านล่างได้เลย')+'</option>'+l.map(t=>`<option value="${esc(t.n)}">${tlabel(t)}</option>`).join('');
+  if(sel)$('#ptc').value=sel}
+function addT(){const g=$('#pg').value,n=$('#an').value.trim(),v=$('#av').value.trim();
+  if(!g){toast('เลือกกลุ่มสาระก่อนนะ');return}
+  if(!n){toast('ใส่ชื่อครูก่อนนะ');return}
+  if(tl(g).some(t=>t.n===n&&t.s===v)){toast('มีครูท่านนี้ในรายชื่อแล้ว');fillT(n);return}
+  (db.teachers[g]=db.teachers[g]||[]).push({n,s:v});save();fillT(n);$('#an').value='';$('#av').value='';toast('เพิ่มครูแล้ว')}
+const setG=g=>{fg=g;ft='all';render()};
+const setT=v=>{ft=v;render()};
+const go=t=>{tab=t;render();scrollTo(0,0)};
+const setMode=m=>{mode=m;err='';render()};
+const setPick=a=>{pick=a;const n=$('#un').value;render();$('#un').value=n};
+
+function authView(){return`<div class="auth"><h1>🐾 ฝูงสัตว์แชร์การบ้าน</h1>
+<p class="sub center">ที่แชร์การบ้านของเพื่อนในห้องเดียวกัน ส่งเหรียญน้องสัตว์ให้เจ้าของงานเมื่อจะคัดลอก</p>
+<div class="card"><div class="tabs"><button class="${mode==='login'?'on':''}" onclick="setMode('login')">เข้าสู่ระบบ</button><button class="${mode==='reg'?'on':''}" onclick="setMode('reg')">สมัครใหม่</button></div>
+<label for="un">ชื่อผู้ใช้</label><input id="un" autocomplete="username" maxlength="16" placeholder="เช่น น้องหมีฟ้า">
+<label for="pw">รหัสผ่าน</label><input id="pw" type="password" autocomplete="${mode==='reg'?'new-password':'current-password'}" onkeydown="if(event.key==='Enter')auth()">
+${mode==='reg'?`<label>เลือกน้องสัตว์ประจำตัว (เป็นรูปเหรียญของคุณ)</label><div class="pick">${AN.map(a=>`<button class="${a===pick?'on':''}" aria-label="เลือก ${a}" onclick="setPick('${a}')">${a}</button>`).join('')}</div>`:''}
+<div class="err" role="alert">${err}</div>
+<button class="btn acc" style="width:100%;margin-top:6px" onclick="auth()">${mode==='reg'?'สมัครและรับ 5 เหรียญ':'เข้าสู่ระบบ'}</button></div></div>`}
+
+function feedView(u){
+  const un=db.unlocked[me]||[];
+  const nudge=u.last!==day()?`<div class="card" style="margin-bottom:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span style="flex:1;min-width:180px"><b>วันนี้ยังไม่ได้เช็คอิน</b><br><span class="sub">เช็คอินรับเหรียญฟรีทุกวัน</span></span><button class="btn acc" onclick="go('daily')">ไปเช็คอิน</button></div>`:'';
+  const chips=`<div class="chips" aria-label="กลุ่มสาระการเรียนรู้"><button class="chip ${fg==='all'?'on':''}" onclick="setG('all')">📚 ทั้งหมด</button>${GROUPS.map(g=>`<button class="chip ${fg===g[0]?'on':''}" onclick="setG('${g[0]}')">${g[1]} ${g[2]}</button>`).join('')}</div>`;
+  const ts=fg==='all'?[]:tl(fg);
+  const tsel=fg==='all'?'':`<select aria-label="เลือกครู" onchange="setT(this.value)" style="margin-bottom:12px"><option value="all">${ts.length?'ครูทุกคนในกลุ่มสาระนี้':'ยังไม่มีรายชื่อครู เพิ่มได้ที่หน้าแชร์งาน'}</option>${ts.map(t=>`<option value="${esc(t.n)}" ${ft===t.n?'selected':''}>${tlabel(t)}</option>`).join('')}</select>`;
+  const list=db.posts.filter(p=>(fg==='all'||p.group===fg)&&(ft==='all'||p.teacher===ft));
+  const top=nudge+chips+tsel;
+  if(!list.length)return top+`<div class="empty"><div class="e">📚</div><p>ยังไม่มีงานในหมวดนี้ เป็นคนแรกที่แชร์เลย</p><button class="btn" onclick="go('share')">แชร์งาน</button></div>`;
+  return top+`<div class="grid two">${list.map(p=>{const a=db.users[p.author]||{animal:'🐾'},open=p.author===me||un.includes(p.id);
+    return`<article class="card post"><div class="meta"><span class="av" style="font-size:22px">${a.animal}</span>${esc(p.author)} · ${when(p.t)}</div>
+<h3 style="margin-top:6px">${esc(p.title)}</h3>
+${p.group?`<span class="tag">${esc(gname(p.group))} · ${esc(p.teacher)}${p.subject?' · '+esc(p.subject):''}</span>`:''}
+${open?`${p.body?`<div class="body">${esc(p.body)}</div>`:''}${p.img?`<img src="${p.img}" alt="รูปการบ้านของ ${esc(p.author)}">`:''}
+<div class="row">${p.body?`<button class="btn" onclick="copyText(${p.id})">คัดลอกข้อความ</button>`:''}<span class="sub">${p.author===me?'งานของคุณ':'ปลดล็อกแล้ว'}</span></div>`
+:`<div class="lock"><div style="font-size:30px">🔒</div><div class="sub">ส่งเหรียญให้ ${esc(p.author)} เพื่อดูและคัดลอกงานนี้</div></div>
+<div class="row"><button class="btn acc" onclick="unlock(${p.id})">ส่งเหรียญเพื่อดูงาน</button><span class="price">${p.price} ${coin(a.animal)}</span></div>`}</article>`}).join('')}</div>`}
+
+function shareView(u){return`<div class="card" style="max-width:640px;margin:0 auto"><h2>แชร์การบ้านของคุณ</h2><p class="sub" style="margin:4px 0 0">เพื่อนที่ส่งเหรียญให้คุณจะได้ดูและคัดลอกงานนี้</p>
+<label for="pg">กลุ่มสาระการเรียนรู้</label><select id="pg" onchange="fillT()"><option value="">เลือกกลุ่มสาระ</option>${GROUPS.map(g=>`<option value="${g[0]}" ${g[0]===fg?'selected':''}>${g[1]} ${g[2]}</option>`).join('')}</select>
+<label for="ptc">ครูผู้สอน</label><select id="ptc">${(()=>{const l=fg==='all'?[]:tl(fg);return !l.length?'<option value="">'+(fg==='all'?'เลือกกลุ่มสาระก่อน':'ยังไม่มีรายชื่อครู เพิ่มด้านล่างได้เลย')+'</option>':'<option value="">เลือกครูผู้สอน</option>'+l.map(t=>`<option value="${esc(t.n)}">${tlabel(t)}</option>`).join('')})()}</select>
+<details class="addt"><summary>ไม่เจอครู? เพิ่มชื่อครูและวิชา</summary><div class="f2"><input id="an" maxlength="50" placeholder="ชื่อครู" aria-label="ชื่อครู"><input id="av" maxlength="40" placeholder="วิชา เช่น ว21101" aria-label="วิชา"></div><button class="btn ghost" style="margin-top:8px;width:100%" onclick="addT()">เพิ่มครูคนนี้</button></details>
+<label for="pt">ชื่องาน</label><input id="pt" maxlength="60" placeholder="เช่น ใบงานภาษาไทย หน้า 12">
+<label for="pb">เนื้อหา / คำตอบ</label><textarea id="pb" placeholder="พิมพ์คำตอบที่ต้องการแชร์"></textarea>
+<label for="pf">แนบรูป (ไม่บังคับ)</label><input id="pf" type="file" accept="image/*" onchange="pickImg(event)"><div id="pv">${img?`<img src="${img}" alt="" style="max-width:100%;border-radius:12px;margin-top:8px">`:''}</div>
+<label for="pp">ราคาที่ต้องส่งเหรียญมาเพื่อดูงาน</label><select id="pp">${[1,2,3,4,5].map(n=>`<option value="${n}" ${n===2?'selected':''}>${n} เหรียญ ${u.animal}</option>`).join('')}</select>
+<button class="btn acc" style="width:100%;margin-top:18px" onclick="share()">แชร์งานนี้</button></div>`}
+
+function rankView(){
+  const l=Object.entries(db.users).sort((a,b)=>b[1].received-a[1].received);const m=['🥇','🥈','🥉'];
+  return`<h2 style="margin-bottom:4px">ตารางอันดับ</h2><p class="sub" style="margin:0 0 12px">เรียงตามจำนวนเหรียญที่ได้รับจากเพื่อนที่มาคัดลอกงาน</p>
+<div class="grid" style="max-width:640px;margin:0 auto">${l.map(([n,u],i)=>`<div class="rank ${i===0?'r1':''} ${n===me?'me':''}"><div class="no">${m[i]||i+1}</div><div class="av">${u.animal}</div><b>${esc(n)}${n===me?' (คุณ)':''}</b><span class="price">${u.received} ${coin(u.animal)}</span></div>`).join('')}</div>`}
+
+function dailyView(u){
+  const done=u.last===day(),s=done||u.last===day(-1)?u.streak:0,n=done?s:s,c=3+Math.min(s,4);
+  const cnt=(db.unlocked[me]||[]).length,mine=db.posts.filter(p=>p.author===me).length;
+  return`<div class="card center" style="max-width:520px;margin:0 auto"><h2>เช็คอินรับเหรียญฟรี</h2>
+<div style="display:flex;justify-content:center;margin-top:14px"><span class="coin lg">${u.animal}</span></div>
+<div class="days" aria-label="เช็คอินต่อเนื่อง ${s} วัน">${[1,2,3,4,5,6,7].map(i=>`<i class="${i<=s%7||(s>0&&s%7===0)?'d':''}">${i}</i>`).join('')}</div>
+<p class="sub" style="margin:0">เช็คอินต่อเนื่อง ${s} วัน · ยิ่งต่อเนื่องยิ่งได้เหรียญเพิ่ม (สูงสุด 7 เหรียญ/วัน)</p>
+<button class="btn acc" style="margin-top:14px;width:100%" ${done?'disabled':''} onclick="checkin()">${done?'วันนี้เช็คอินแล้ว กลับมาใหม่พรุ่งนี้':`เช็คอินวันนี้ รับ ${s>0&&u.last===day(-1)?c:3} เหรียญ`}</button>
+<div class="stat"><div><b>${u.coins}</b>เหรียญของฉัน</div><div><b>${u.received}</b>ได้รับจากเพื่อน</div><div><b>${cnt}</b>งานที่ปลดล็อก</div></div>
+<p class="sub" style="margin:12px 0 0">คุณแชร์งานไปแล้ว ${mine} ชิ้น</p></div>`}
+
+function render(){
+  const u=db.users[me];
+  if(!u){me=null;$('#app').innerHTML=authView();return}
+  const T=[['feed','📚','การบ้าน'],['share','✏️','แชร์งาน'],['rank','🏆','อันดับ'],['daily','🎁','เช็คอิน']];
+  const v={feed:feedView,share:shareView,rank:rankView,daily:dailyView}[tab](u);
+  $('#app').innerHTML=`<header><div class="hrow"><div class="logo">🐾 ฝูงสัตว์แชร์การบ้าน</div><div class="bal" title="เหรียญของคุณ">${coin(u.animal)}${u.coins}</div><button class="btn ghost" style="padding:6px 12px;box-shadow:none" onclick="logout()">ออก</button></div></header>
+<nav aria-label="เมนูหลัก">${T.map(t=>`<button class="${tab===t[0]?'on':''}" onclick="go('${t[0]}')"><span>${t[1]}</span>${t[2]}</button>`).join('')}</nav>
+<main class="wrap">${v}</main>`}
+render();
+</script>
+</body>
+</html>
